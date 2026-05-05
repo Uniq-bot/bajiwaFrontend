@@ -10,8 +10,9 @@ import {
 import React, { useEffect, useState } from "react";
 import IonIcon from "@expo/vector-icons/Ionicons";
 import { Image } from "expo-image";
-import authBg from "@/assets/loginAssets/authBg.png";
 import { useTheme } from "@/hooks/useTheme";
+
+const authBg = require("@/assets/loginAssets/authBg.png");
 import { Link, useRouter } from "expo-router";
 import { useAuth } from "@/hooks/useAuth";
 
@@ -50,12 +51,11 @@ const handleChange = (field:string, value:string) => {
     setIsLoading(true);
     try {
       const data=await signUp(formData);
-      Alert.alert("Success","Account created successfully");
       console.log(data)
-      router.replace("/(tabs)");
+      Alert.alert("Success", "Account created successfully. Please sign in.");
+      router.replace("/(auth)/signin");
     } catch (error) {
       Alert.alert("Error","An error occurred while creating your account. Please try again.");
-      console.log("Signup error:", error);
     } finally {
       setIsLoading(false);
     }

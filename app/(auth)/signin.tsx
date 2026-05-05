@@ -10,9 +10,10 @@ import {
 import React, { useState } from "react";
 import IonIcon from "@expo/vector-icons/Ionicons";
 import { Image } from "expo-image";
-import authBg from "@/assets/loginAssets/authBg.png";
 import { useTheme } from "@/hooks/useTheme";
-import { useRouter, Link } from "expo-router";
+
+const authBg = require("@/assets/loginAssets/authBg.png");
+import { Link, useRouter } from "expo-router";
 import { useAuth } from "@/hooks/useAuth";
 
 const SignIn = () => {
